@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexBox Properties - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .demo-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .demo-card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .flex-container {
+            display: flex;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            gap: 15px;
+            min-height: 80px;
+            align-items: center;
+        }
+        
+        .flex-item {
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .flex-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Flex Basis Demo */
+        .basis-item1 { 
+            flex-basis: 100px; 
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+        }
+        .basis-item2 { 
+            flex-basis: 200px; 
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+        }
+        .basis-item3 { 
+            flex-basis: 150px; 
+            background: linear-gradient(45deg, #45b7d1, #96c93d);
+        }
+        
+        /* Flex Grow Demo */
+        .grow-item1 { 
+            flex-grow: 1; 
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #333;
+        }
+        .grow-item2 { 
+            flex-grow: 2; 
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            color: #333;
+        }
+        .grow-item3 { 
+            flex-grow: 1; 
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            color: #333;
+        }
+        
+        /* Flex Shrink Demo */
+        .shrink-container { 
+            width: 400px; 
+            background: #e8f4f8;
+        }
+        .shrink-item1 { 
+            flex-basis: 200px; 
+            flex-shrink: 1; 
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+        .shrink-item2 { 
+            flex-basis: 200px; 
+            flex-shrink: 0; 
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+        }
+        .shrink-item3 { 
+            flex-basis: 200px; 
+            flex-shrink: 2; 
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+        }
+        
+        /* Combined Example */
+        .combined-item1 { 
+            flex: 1 1 100px;
+            background: linear-gradient(45deg, #fa709a, #fee140);
+            color: #333;
+        }
+        .combined-item2 { 
+            flex: 2 0 150px;
+            background: linear-gradient(45deg, #43e97b, #38f9d7);
+            color: #333;
+        }
+        .combined-item3 { 
+            flex: 1 2 80px;
+            background: linear-gradient(45deg, #fa709a, #fee140);
+            color: #333;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .highlight {
+            color: #81c784;
+            font-weight: bold;
+        }
+        
+        .value {
+            color: #ffb74d;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        
+        .tips {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tips h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .tips ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .tips li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4ecdc4;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .flex-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .shrink-container {
+                width: 100%;
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FlexBox Mastery</h1>
+            <p>Understanding flex-basis, flex-grow, and flex-shrink with interactive examples</p>
+        </header>
+        
+        <!-- Flex Basis Demo -->
+        <div class="demo-card">
+            <h2>🎯 Flex Basis - Setting Initial Size</h2>
+            <div class="description">
+                <strong>flex-basis</strong> sets the initial main size of a flex item before free space is distributed. Think of it as the "preferred starting width" of each item.
+            </div>
+            
+            <div class="flex-container">
+                <div class="flex-item basis-item1">Item 1<br>100px basis</div>
+                <div class="flex-item basis-item2">Item 2<br>200px basis</div>
+                <div class="flex-item basis-item3">Item 3<br>150px basis</div>
+            </div>
+            
+            <div class="code-block">
+<span class="highlight">.item1</span> { <span class="highlight">flex-basis:</span> <span class="value">100px</span>; }
+<span class="highlight">.item2</span> { <span class="highlight">flex-basis:</span> <span class="value">200px</span>; }
+<span class="highlight">.item3</span> { <span class="highlight">flex-basis:</span> <span class="value">150px</span>; }
+            </div>
+        </div>
+        
+        <!-- Flex Grow Demo -->
+        <div class="demo-card">
+            <h2>📈 Flex Grow - Expanding to Fill Space</h2>
+            <div class="description">
+                <strong>flex-grow</strong> defines how much a flex item should grow relative to other items when there's extra space available. The middle item grows twice as much!
+            </div>
+            
+            <div class="flex-container">
+                <div class="flex-item grow-item1">Grow: 1<br>(1 part)</div>
+                <div class="flex-item grow-item2">Grow: 2<br>(2 parts)</div>
+                <div class="flex-item grow-item3">Grow: 1<br>(1 part)</div>
+            </div>
+            
+            <div class="code-block">
+<span class="highlight">.item1</span> { <span class="highlight">flex-grow:</span> <span class="value">1</span>; }
+<span class="highlight">.item2</span> { <span class="highlight">flex-grow:</span> <span class="value">2</span>; } /* Takes twice as much extra space */
+<span class="highlight">.item3</span> { <span class="highlight">flex-grow:</span> <span class="value">1</span>; }
+            </div>
+        </div>
+        
+        <!-- Flex Shrink Demo -->
+        <div class="demo-card">
+            <h2>📉 Flex Shrink - Contracting When Squeezed</h2>
+            <div class="description">
+                <strong>flex-shrink</strong> defines how much a flex item should shrink when there isn't enough space. Container is limited to 400px width to force shrinking.
+            </div>
+            
+            <div class="flex-container shrink-container">
+                <div class="flex-item shrink-item1">Shrink: 1</div>
+                <div class="flex-item shrink-item2">Shrink: 0<br>(No shrink)</div>
+                <div class="flex-item shrink-item3">Shrink: 2</div>
+            </div>
+            
+            <div class="code-block">
+<span class="highlight">.container</span> { <span class="highlight">width:</span> <span class="value">400px</span>; }
+<span class="highlight">.item1</span> { <span class="highlight">flex-basis:</span> <span class="value">200px</span>; <span class="highlight">flex-shrink:</span> <span class="value">1</span>; }
+<span class="highlight">.item2</span> { <span class="highlight">flex-basis:</span> <span class="value">200px</span>; <span class="highlight">flex-shrink:</span> <span class="value">0</span>; } /* Won't shrink */
+<span class="highlight">.item3</span> { <span class="highlight">flex-basis:</span> <span class="value">200px</span>; <span class="highlight">flex-shrink:</span> <span class="value">2</span>; } /* Shrinks 2x more */
+            </div>
+        </div>
+        
+        <!-- Combined Example -->
+        <div class="demo-card">
+            <h2>🎨 All Together - Real Layout Example</h2>
+            <div class="description">
+                Using the <strong>flex shorthand</strong> property: <code>flex: grow shrink basis</code>. Perfect for creating responsive layouts like sidebar + main content + sidebar.
+            </div>
+            
+            <div class="flex-container">
+                <div class="flex-item combined-item1">Left Sidebar<br>flex: 1 1 100px</div>
+                <div class="flex-item combined-item2">Main Content<br>flex: 2 0 150px</div>
+                <div class="flex-item combined-item3">Right Sidebar<br>flex: 1 2 80px</div>
+            </div>
+            
+            <div class="code-block">
+<span class="highlight">.left-sidebar</span>  { <span class="highlight">flex:</span> <span class="value">1 1 100px</span>; } /* grow, shrink, 100px base */
+<span class="highlight">.main-content</span> { <span class="highlight">flex:</span> <span class="value">2 0 150px</span>; } /* grow 2x, no shrink, 150px base */
+<span class="highlight">.right-sidebar</span> { <span class="highlight">flex:</span> <span class="value">1 2 80px</span>; }  /* grow, shrink 2x, 80px base */
+            </div>
+        </div>
+        
+        <!-- Tips Section -->
+        <div class="demo-card">
+            <div class="tips">
+                <h3>💡 Pro Tips for Flexbox Mastery</h3>
+                <ul>
+                    <li><strong>flex-basis</strong> is like setting a "starting point" - it's the size before growing/shrinking</li>
+                    <li><strong>flex-grow</strong> numbers are ratios - flex-grow: 2 takes twice as much extra space as flex-grow: 1</li>
+                    <li><strong>flex-shrink</strong> works in reverse - higher numbers shrink more when space is tight</li>
+                    <li>Use the shorthand: <code>flex: grow shrink basis</code> to set all three at once</li>
+                    <li>Common pattern: <code>flex: 1</code> means <code>flex: 1 1 0</code> (equal distribution)</li>
+                    <li>For fixed-size items: <code>flex: 0 0 200px</code> (no grow, no shrink, 200px)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🚀 Resize your browser window to see how these flex properties respond to different screen sizes!</p>
+            <p>Built with modern CSS and lots of ❤️</p>
+        </footer>
+    </div>
+</body>
+</html>
